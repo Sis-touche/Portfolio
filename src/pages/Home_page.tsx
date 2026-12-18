@@ -14,6 +14,7 @@ import MyTools from '../components/layout/MyTools';
 import MyToolsGraphic from '../components/layout/MyToolsGraphic';
 import VideoDesign from '../components/sections/VideoDesign';
 import MyToolsVideo from '../components/layout/MyToolsVideo';
+import DevProject from '../components/sections/Dev_project';
 
 const Home_page = () => {
   return (
@@ -31,6 +32,7 @@ const Home_page = () => {
         <GraphicDesign />
         <MyToolsGraphic />
         <FeaturedWork />
+        <DevProject />
         <VideoDesign />
         <MyToolsVideo />
         <Footer />

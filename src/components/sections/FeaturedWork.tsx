@@ -1,46 +1,29 @@
+import { useTranslation } from '../../i18n';
+import MySkills from '../ui/MySkills';
+import ProjectCard from '../ui/ProjectCard';
 
-import { useTranslation } from '../../i18n'
-import MySkills from '../ui/MySkills'
-import ProjectCard from '../ui/ProjectCard'
+import projectsData from '../../data/project.json';
+import { ProjectImages } from '../../config/projectImages';
 
-import irooa from '../../assets/dev_works/irooa.png'
-import scholarai from '../../assets/dev_works/scholarai.png'
-import vacc from '../../assets/dev_works/vacc.png'
+import { motion } from 'framer-motion';
 
-import { motion } from 'framer-motion'
+// Typage des projets
+type DevProject = {
+  titleKey: string;
+  roleKey: string;
+  gradFrom: string;
+  gradTo: string;
+  image: keyof typeof ProjectImages;
+};
 
-const projects = [
-  {
-    titleKey: 'work_irooa',
-    roleKey: 'work_product_design',
-    gradFrom: 'from-purple-200',
-    gradTo: 'to-blue-200',
-    image: irooa,
-  },
-  {
-    titleKey: 'work_scholar',
-    roleKey: 'work_ui_design',
-    gradFrom: 'from-indigo-200',
-    gradTo: 'to-purple-200',
-    image: scholarai,
-  },
-  {
-    titleKey: 'work_vacc',
-    roleKey: 'work_web_design',
-    gradFrom: 'from-blue-200',
-    gradTo: 'to-indigo-200',
-    image: vacc,
-  },
-]
+// Données et constantes hors du composant
+const projects = (projectsData.dev as DevProject[]).slice(0, 4);
 
-const FeaturedWork = () => {
-  const { t } = useTranslation()
+function FeaturedWork() {
+  const { t } = useTranslation();
 
   return (
-    <section
-      id="work"
-      className="px-4 py-24 bg-white/50"
-    >
+    <section id="work" className="px-4 py-24 bg-white/50">
       <div className="max-w-7xl mx-auto">
 
         <MySkills />
@@ -92,28 +75,27 @@ const FeaturedWork = () => {
 
         {/* PROJECTS GRID */}
         <div className="
-          grid
-          grid-cols-1
+          grid grid-cols-1
           md:grid-cols-2
           lg:grid-cols-3
           gap-8
         ">
-          {projects.map((p, i) => (
+          {projects.map((project, index) => (
             <ProjectCard
-              key={p.titleKey}
-              index={i}
-              title={t(p.titleKey)}
-              role={''}
-              image={p.image}
-              gradFrom={p.gradFrom}
-              gradTo={p.gradTo}
+              key={project.titleKey}
+              index={index}
+              title={t(project.titleKey)}
+              role={t(project.roleKey)}
+              image={ProjectImages[project.image]}
+              gradFrom={project.gradFrom}
+              gradTo={project.gradTo}
             />
           ))}
         </div>
 
       </div>
     </section>
-  )
+  );
 }
 
-export default FeaturedWork
+export default FeaturedWork;

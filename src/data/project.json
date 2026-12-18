@@ -1,0 +1,93 @@
+{
+    "uiux":[
+  {
+    "id": 1,
+    "titleKey": "project_pokedex",
+    "imageKey": "pokedex",
+    "link": "#"
+  },
+  {
+    "id": 2,
+    "titleKey": "project_book_reading",
+    "imageKey": "bookReading",
+    "link": "#"
+  },
+  {
+    "id": 3,
+    "titleKey": "project_marketplace",
+    "imageKey": "marketplace",
+    "link": "#"
+  },
+  {
+    "id": 4,
+    "titleKey": "project_portfolio",
+    "imageKey": "portfolio",
+    "link": "#"
+  }
+    ],
+    "graphic":[
+    {
+      "photo": "glass_woman",
+      "frame": "cadre1",
+      "alt": "Glass Woman",
+      "zoom": 0.7,
+      "position": "top",
+      "positionClass": "left-[0%] z-10",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(147,51,234,0.4)]"
+    },
+    {
+      "photo": "hair",
+      "frame": "cadre2",
+      "alt": "Haircut",
+      "zoom": 1.1,
+      "position": "120% 20%",
+      "positionClass": "left-[20%] z-20",
+      "shadow": "rop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "sandratra",
+      "frame": "cadre3",
+      "alt": "Sandratra",
+      "zoom": 0.8,
+      "position": "8% 50%",
+      "positionClass": "left-[40%] z-30",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(147,51,234,0.4)]"
+    },
+    {
+      "photo": "p11b",
+      "frame": "cadre4",
+      "alt": "P11B",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    }
+  ] ,
+  "dev":[
+  {
+    "titleKey": "work_irooa",
+    "roleKey": "work_product_design",
+    "gradFrom": "from-purple-200",
+    "gradTo": "to-blue-200",
+    "image": "irooa"
+  },
+  {
+    "titleKey": "work_scholar",
+    "roleKey": "work_ui_design",
+    "gradFrom": "from-indigo-200",
+    "gradTo": "to-purple-200",
+    "image": "scholarai"
+  },
+  {
+    "titleKey": "work_vacc",
+    "roleKey": "work_web_design",
+    "gradFrom": "from-blue-200",
+    "gradTo": "to-indigo-200",
+    "image": "vacc"
+  }
+    ],
+    "video":[]
+
+
+
+}

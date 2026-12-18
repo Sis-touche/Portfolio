@@ -35,6 +35,10 @@ const translations: Translations = {
     my_tools: 'My Tools',
     my_skills:'MY SKILLS',
     technologies:"Technologies I Master",
+    title_dev_project :"Architecture ",
+    title_dev_project_hightkight:"& Components React",
+
+  
 
 
 
@@ -169,8 +173,8 @@ const translations: Translations = {
     my_tools: 'Mes outils',
     my_skills:'Mes compétences',
     technologies:"Technologies que je maîtrise",
-
-
+    title_dev_project :"Architecture ",
+    title_dev_project_hightkight:"& Composants React",
 
 
 

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
-import Vodeo_project from './Vodeo_project'
+import Vodeo_project from './Video_project'
 import video from '../../assets/video_works/video.mp4'
 import Photo_Frame from '../ui/Photo_Frame'
 
