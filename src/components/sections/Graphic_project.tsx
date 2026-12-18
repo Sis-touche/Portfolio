@@ -1,4 +1,3 @@
-import React from 'react'
 import { useTranslation } from '../../i18n'
 import boite from "../../assets/boite.png"
 import BoutonViewAll from '../ui/BoutonViewAll';

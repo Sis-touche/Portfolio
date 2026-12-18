@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation, LanguageSwitcher } from '../../i18n';
 import Af from '../../assets/SVG.svg';
 import { FaArrowRight } from 'react-icons/fa';

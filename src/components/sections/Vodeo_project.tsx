@@ -1,4 +1,3 @@
-import React from 'react'
 import BoutonViewAll from '../ui/BoutonViewAll'
 import { useTranslation } from '../../i18n'
 

@@ -1,5 +1,4 @@
 
-import React from 'react'
 
 import GraphicProject from './Graphic_project'
 import Photo_Frame from '../ui/Photo_Frame'

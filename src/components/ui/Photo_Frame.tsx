@@ -1,5 +1,4 @@
 
-import React from 'react'
 
 type PhotoFrameProps = {
   photo: string

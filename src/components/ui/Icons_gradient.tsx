@@ -1,4 +1,3 @@
-import React from 'react'
 
 function Icons_gradient({icon}:{icon:React.ReactNode}) {
   return (
