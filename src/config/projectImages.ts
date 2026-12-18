@@ -24,4 +24,4 @@ export const ProjectImages = {
 pokedex,bookReading,marketplace,portfolio,
 glass_woman,hair,sandratra,p11b,cadre1,cadre2,cadre3,cadre4,
 irooa,scholarai,vacc,
-}
+} as const ;
