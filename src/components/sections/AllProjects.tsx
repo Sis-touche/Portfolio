@@ -34,6 +34,7 @@ type DevProject = {
   gradFrom: string;
   gradTo: string;
   image: keyof typeof ProjectImages;
+  link:string;
 };
 
 const uiuxProjects = data.uiux as unknown as UiuxProject[];
@@ -284,10 +285,22 @@ function AllProjects({ category, onClose }: Props) {
                             {t(project.roleKey)}
                           </p>
 
-                          <div className="mt-5 flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-white transition duration-300 group-hover:border-purple-400 group-hover:bg-purple-500">
-                            Explore project
-                            <FiArrowUpRight size={14} />
-                          </div>
+                          {project.link && project.link !== '#' ? (
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${t(project.titleKey)} - Explore project`}
+                              className="mt-5 flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-white transition duration-300 hover:border-purple-400 hover:bg-purple-500 group-hover:border-purple-400 group-hover:bg-purple-500"
+                            >
+                              Explore project
+                              <FiArrowUpRight size={14} />
+                            </a>
+                          ) : (
+                            <span className="mt-5 flex w-fit cursor-default items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/40">
+                              Coming soon
+                            </span>
+                          )}
                         </div>
                       </motion.div>
                     ))}

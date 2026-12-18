@@ -1,177 +1,253 @@
-// import { TbPointFilled } from 'react-icons/tb';
-// import { FaArrowRight } from 'react-icons/fa';
-// import '@fontsource-variable/ancizar-serif';
-// import { useTranslation } from '../../i18n';
-// import icons_lecture from '../../assets/Icon.png';
-// import me from '../../assets/me.png';
-// import calendar from "../../assets/calendar.png";
-// import layers from "../../assets/layers.png";
-// import events from "../../assets/emoji_events.png";
-// function Hero() {
-//   const { t } = useTranslation();
-
-//   const stats = [
-//   { icon: calendar, value: '2', labelKey: 'stat_years' },
-//   { icon: layers, value: '10+', labelKey: 'stat_projects' },
-//   { icon: events, value: '98%', labelKey: 'stat_clients' },
-// ];
-//   return (
-//     <section
-//       id="home"
-//       className="grid grid-cols-1 lg:grid-cols-2 items-center gap-5 w-full"
-//     >
-//       {/* gauche */}
-//       <div className="flex flex-col gap-5 items-start justify-start w-155">
-//         {/* badge */}
-//         <div className="flex items-center justify-center gap-2 bg-[#2E2833]/50 py-1 px-[14px] rounded-full w-fit">
-//           <TbPointFilled className="w-8 h-8 text-blue-600" />
-//           <span className="font-medium text-[#E7E0ED]">
-//             {t('hero_available')}
-//           </span>
-//         </div>
-
-//         {/* titre */}
-//         <div className="flex flex-col gap-4">
-//           <h1 className="font-['Ancizar_Serif_Variable'] text-4xl sm:text-5xl lg:text-[64px] font-bold text-[#2E2833] leading-none max-w-[620px]">
-//             {t('hero_title_1')}{' '}
-//             <span className="bg-gradient-to-r from-[#8E30D6] to-[#0A358C] font-bold italic bg-clip-text text-transparent">
-//               {t('hero_title_highlight')}
-//             </span>
-//           </h1>
-//           <p className="max-w-[520px]">{t('hero_description')}</p>
-//         </div>
-
-//         {/* boutons */}
-//         <div className="flex items-start justify-start gap-4">
-//           <button
-//             type="button"
-//             className="px-6 py-3 bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED]
-//               text-white rounded-full text-[14px] font-semibold transition shadow-sm hover:shadow-md
-//               flex items-center gap-3"
-//           >
-//             <span>{t('hero_hire_me')}</span>
-//             <FaArrowRight />
-//           </button>
-//           <button
-//             type="button"
-//             className="flex items-center gap-3 px-6 py-3 border border-[#2E2833] rounded-full text-[14px]
-//               bg-[#2E2833] font-semibold text-white hover:text-[#2E2833] hover:bg-[#f1f5f9] transition"
-//           >
-//             <img src={icons_lecture} alt="" />
-//             <span>{t('hero_watch_intro')}</span>
-//           </button>
-//         </div>
-//            {/* statistiques */}
-//          <div className="w-100 pt-10 border-t border-gray-500">
-//            <div className="grid grid-cols-3 divide-x divide-gray-500">
-//              {stats.map(({ icon, value, labelKey }) => (
-//                <div key={labelKey} className="flex items-center justify-center gap-2 px-2">
-//                  <img src={icon} alt="" className="w-5 h-5" />
-//                  <div className="leading-6">
-//                    <p className="font-bold text-[24px]">{value}</p>
-//                    <p className="font-medium text-[13px]">{t(labelKey)}</p>
-//                  </div>
-//                </div>
-//              ))}
-//            </div>
-//          </div>
-//         </div>
-
-//       {/* droite */}
-//        {/* <div className="w-full max-w-[700px] aspect-[700/547] rounded-3xl overflow-hidden lg:justify-self-end"> */}
-//       <div className="min-w-[700px] h-[547px] rounded-3xl overflow-hidden relative shrink-0 lg:justify-self-end">
-//         <img src={me} alt="Profile" className="w-full h-full object-cover" />
-//       </div>
-//     </section>
-//   ); 
-// }
-
-// export default Hero;
-
+import { useEffect, useRef } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  animate,
+  useInView,
+  useReducedMotion,
+  type Variants,
+} from 'framer-motion';
 import { TbPointFilled } from 'react-icons/tb';
 import { FaArrowRight, FaRegCalendarAlt } from 'react-icons/fa';
+import { MdEmojiEvents, MdLayers } from 'react-icons/md';
 import '@fontsource-variable/ancizar-serif';
+
 import { useTranslation } from '../../i18n';
 import icons_lecture from '../../assets/Icon.png';
 import me from '../../assets/me.png';
-import { MdEmojiEvents, MdLayers } from 'react-icons/md';
+
 import Icons_gradient from '../ui/Icons_gradient';
 
 const stats = [
-  { icon: <FaRegCalendarAlt size={20} />, value: '2', labelKey: 'stat_years' },
-  { icon: <MdLayers size={25}/>, value: '10+', labelKey: 'stat_projects' },
-  { icon: <MdEmojiEvents size={25}/>, value: '98%', labelKey: 'stat_clients' },
+  { icon: <FaRegCalendarAlt size={20} />, value: 2, suffix: '', labelKey: 'stat_years' },
+  { icon: <MdLayers size={25} />, value: 10, suffix: '+', labelKey: 'stat_projects' },
+  { icon: <MdEmojiEvents size={25} />, value: 98, suffix: '%', labelKey: 'stat_clients' },
 ];
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/* ---------- Variants ---------- */
+
+// Conteneur : orchestre l'apparition des enfants
+const container: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
+  },
+};
+
+// Chaque élément : fondu + montée
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: EASE },
+  },
+};
+
+// Titre : apparition ligne par ligne avec masque
+const lineMask: Variants = {
+  hidden: { y: '110%' },
+  visible: { y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+// Image : révélation par clip-path + léger zoom
+const imageReveal: Variants = {
+  hidden: { opacity: 0, clipPath: 'inset(0 0 100% 0 round 24px)', scale: 1.1 },
+  visible: {
+    opacity: 1,
+    clipPath: 'inset(0 0 0% 0 round 24px)',
+    scale: 1,
+    transition: { duration: 1.2, ease: EASE, delay: 0.3 },
+  },
+};
+
+// Séparateur des stats qui se dessine
+const lineGrow: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 1, ease: EASE, delay: 0.9 } },
+};
+
+/* ---------- Compteur animé ---------- */
+
+function Counter({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (v) => Math.round(v));
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(count, value, { duration: 1.8, ease: 'easeOut', delay: 1 });
+    return () => controls.stop();
+  }, [inView, value, count]);
+
+  return (
+    <span ref={ref}>
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </span>
+  );
+}
+
+/* ---------- Hero ---------- */
 
 function Hero() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
+
+  // Parallax de la photo selon la souris
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const smoothX = useSpring(mx, { stiffness: 80, damping: 18 });
+  const smoothY = useSpring(my, { stiffness: 80, damping: 18 });
+  const imgX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const imgY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const resetMouse = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   return (
     <section
       id="home"
-      className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-5 w-full"
+      className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-5"
     >
-      {/* gauche */}
-      <div className="flex flex-col gap-5 items-start w-full max-w-[620px] mt-10">
+      {/* GAUCHE */}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="visible"
+        className="mt-10 flex w-full max-w-[620px] flex-col items-start gap-5"
+      >
         {/* badge */}
-        <div className="flex items-center gap-2 bg-[#2E2833]/50 py-1 px-[14px] rounded-full w-fit">
-          <TbPointFilled className="w-8 h-8 text-blue-600" />
+        <motion.div
+          variants={fadeUp}
+          className="flex w-fit items-center gap-2 rounded-full bg-[#2E2833]/50 px-[14px] py-1"
+        >
+          <motion.span
+            animate={reduceMotion ? undefined : { scale: [1, 1.3, 1], opacity: [1, 0.6, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex"
+          >
+            <TbPointFilled className="h-8 w-8 text-blue-600" />
+          </motion.span>
           <span className="font-medium text-[#E7E0ED]">{t('hero_available')}</span>
-        </div>
+        </motion.div>
 
         {/* titre */}
         <div className="flex flex-col gap-4">
-          <h1 className="font-['Ancizar_Serif_Variable'] text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#2E2833] leading-none">
-            {t('hero_title_1')}{' '}
-            <br />
-            <span className="bg-gradient-to-r from-[#8E30D6] to-[#0A358C] italic bg-clip-text text-transparent">
-              {t('hero_title_highlight')}
+          <h1 className="font-['Ancizar_Serif_Variable'] text-4xl font-bold leading-none text-[#2E2833] sm:text-5xl lg:text-[54px]">
+            <span className="block overflow-hidden pb-1">
+              <motion.span variants={lineMask} className="block">
+                {t('hero_title_1')}
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-2">
+              <motion.span
+                variants={lineMask}
+                className="block bg-gradient-to-r from-[#8E30D6] to-[#0A358C] bg-clip-text italic text-transparent"
+              >
+                {t('hero_title_highlight')}
+              </motion.span>
             </span>
           </h1>
-          <p className="max-w-[520px]">{t('hero_description')}</p>
+
+          <motion.p variants={fadeUp} className="max-w-[520px]">
+            {t('hero_description')}
+          </motion.p>
         </div>
 
         {/* boutons */}
-        <div className="flex flex-wrap items-start gap-4">
-          <button
+        <motion.div variants={fadeUp} className="flex flex-wrap items-start gap-4">
+          <motion.button
             type="button"
-            className="px-6 py-3 bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED]
-              text-white rounded-full text-[14px] font-semibold transition shadow-sm hover:shadow-md
-              flex items-center gap-3"
+            whileHover={{ y: -3, scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+            className="group flex items-center gap-3 rounded-full bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED] px-6 py-3 text-[14px] font-semibold text-white shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/40"
           >
             <span>{t('hero_hire_me')}</span>
-            <FaArrowRight />
-          </button>
-          <button
+            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+          </motion.button>
+
+          <motion.button
             type="button"
-            className="flex items-center gap-3 px-6 py-3 border border-[#2E2833] rounded-full text-[14px]
-              bg-[#2E2833] font-semibold text-white hover:text-[#2E2833] hover:bg-[#f1f5f9] transition"
+            whileHover={{ y: -3, scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+            className="flex items-center gap-3 rounded-full border border-[#2E2833] bg-[#2E2833] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#f1f5f9] hover:text-[#2E2833]"
           >
             <img src={icons_lecture} alt="" />
             <span>{t('hero_watch_intro')}</span>
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
         {/* statistiques */}
-        <div className="w-150 pt-5 border-t border-gray-500">
+        <motion.div variants={fadeUp} className="w-full max-w-[600px] pt-5">
+          {/* ligne qui se dessine */}
+          <motion.div
+            variants={lineGrow}
+            style={{ originX: 0 }}
+            className="mb-5 h-px w-full bg-gray-500"
+          />
+
           <div className="grid grid-cols-3 divide-x divide-gray-500">
-            {stats.map(({ icon, value, labelKey }) => (
-              <div key={labelKey} className="flex items-center justify-center gap-2 px-2">
-                <Icons_gradient icon ={icon} />
+            {stats.map(({ icon, value, suffix, labelKey }, i) => (
+              <motion.div
+                key={labelKey}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE, delay: 1 + i * 0.12 }}
+                className="flex items-center justify-center gap-2 px-2"
+              >
+                <Icons_gradient icon={icon} />
                 <div className="leading-6">
-                  <p className="font-bold text-[24px]">{value}</p>
-                  <p className="font-medium text-[13px]">{t(labelKey)}</p>
+                  <p className="text-[24px] font-bold">
+                    <Counter value={value} suffix={suffix} />
+                  </p>
+                  <p className="text-[13px] font-medium">{t(labelKey)}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      {/* droite */}
-      <div className="w-full max-w-[700px] aspect-[700/547] rounded-3xl overflow-hidden lg:justify-self-end">
-        <img src={me} alt="Profile" className="w-full h-full object-cover" />
-      </div>
+      {/* DROITE */}
+      <motion.div
+        variants={imageReveal}
+        initial="hidden"
+        animate="visible"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={resetMouse}
+        style={{ perspective: 1000 }}
+        className="aspect-[700/547] w-full max-w-[700px] overflow-hidden rounded-3xl lg:justify-self-end"
+      >
+        <motion.img
+          src={me}
+          alt="Profile"
+          style={
+            reduceMotion
+              ? undefined
+              : { x: imgX, y: imgY, rotateX, rotateY, scale: 1.06 }
+          }
+          className="h-full w-full object-cover"
+        />
+      </motion.div>
     </section>
   );
 }

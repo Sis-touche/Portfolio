@@ -14,6 +14,7 @@ type DevProject = {
   gradFrom: string;
   gradTo: string;
   image: keyof typeof ProjectImages;
+  link:string;
 };
 
 // Données et constantes hors du composant
@@ -89,6 +90,7 @@ function FeaturedWork() {
               image={ProjectImages[project.image]}
               gradFrom={project.gradFrom}
               gradTo={project.gradTo}
+              link={project.link}
             />
           ))}
         </div>

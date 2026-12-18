@@ -201,6 +201,7 @@ const ProjectCard = ({
         {/* PROJECT LINK */}
         <a
           href={link}
+          target='_blank'
           aria-label={`View ${title} project`}
           className="
             group/link

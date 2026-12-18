@@ -22,7 +22,7 @@
     "id": 4,
     "titleKey": "project_portfolio",
     "imageKey": "portfolio",
-    "link": "#"
+    "link": "https://www.figma.com/design/hujQvbThddS1IThD3q0mmg/Portfolio?node-id=0-1&t=kYHplyJ0pcvvMv49-1"
   }
     ],
     "graphic":[
@@ -69,21 +69,24 @@
     "roleKey": "work_product_design",
     "gradFrom": "from-purple-200",
     "gradTo": "to-blue-200",
-    "image": "irooa"
+    "image": "irooa",
+    "link":"https://irooa.com"
   },
   {
     "titleKey": "work_scholar",
     "roleKey": "work_ui_design",
     "gradFrom": "from-indigo-200",
     "gradTo": "to-purple-200",
-    "image": "scholarai"
+    "image": "scholarai",
+    "link":"https://github.com/Sis-touche/ScolarAI_web"
   },
   {
     "titleKey": "work_vacc",
     "roleKey": "work_web_design",
     "gradFrom": "from-blue-200",
     "gradTo": "to-indigo-200",
-    "image": "vacc"
+    "image": "vacc",
+    "link":"#"
   }
     ],
     "video":[]
