@@ -24,7 +24,7 @@ function FeaturedWork() {
   const { t } = useTranslation();
 
   return (
-    <section id="work" className="px-4 py-24 bg-white/50">
+    <section id="dev" className="px-4 py-2 bg-white/50">
       <div className="max-w-7xl mx-auto">
 
         <MySkills />

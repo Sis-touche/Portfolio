@@ -19,7 +19,7 @@ function LatestWork() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative z-10 w-full bg-transparent px-5 py-10 md:px-5">
+    <section id='uiux'className="relative z-10 w-full bg-transparent px-5 py-10 md:px-5 scroll-mt-40">
       <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {projects.map((project) => {
           const title = t(project.titleKey);

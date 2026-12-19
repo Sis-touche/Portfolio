@@ -17,7 +17,7 @@ type GraphicItem = {
 };
 
 // Données et constantes hors du composant : calculées une seule fois
-const graphic = data.graphic as unknown as GraphicItem[];
+const graphic = (data.graphic as unknown as GraphicItem[]).slice(0,4);
 
 const FRAME_WIDTH = 'clamp(145px, 23vw, 290px)';
 
@@ -27,7 +27,7 @@ const ITEM_BASE_CLASS =
 
 function GraphicDesign() {
   return (
-    <section className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-5">
+    <section id="graphic" className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-5">
       <GraphicProject />
 
       <div className="relative flex min-h-[320px] w-full items-center overflow-visible sm:min-h-[400px] lg:min-h-[450px]">

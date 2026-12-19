@@ -1,13 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
 import Vodeo_project from './Video_project'
-import video from '../../assets/video_works/video.mp4'
+
 import Photo_Frame from '../ui/Photo_Frame'
 
 import capcut from '../../assets/video_works/capcut.png'
 import higgs from '../../assets/video_works/higgsfield.png'
 import mask from '../../assets/video_works/masque.png'
 import maskg from '../../assets/video_works/msg.png'
+import { ProjectImages } from '../../config/projectImages'
 
 const videoFrames = [
   { photo: capcut, frame: maskg },
@@ -34,7 +35,7 @@ const VideoDesign = () => {
   })
 
   return (
-    <section className="w-full py-12 px-4">
+    <section id='video' className="w-full py-12 px-4">
 
       {/* BACKGROUND CONTAINER */}
       <div className="
@@ -60,7 +61,7 @@ const VideoDesign = () => {
             -z-20
           "
         >
-          <source src={video} type="video/mp4" />
+          <source src={ProjectImages['video']} type="video/mp4" />
         </video>
 
         {/* OVERLAY */}

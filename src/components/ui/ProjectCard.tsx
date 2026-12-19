@@ -168,7 +168,7 @@ const ProjectCard = ({
       {/* DARK CONTENT SECTION */}
       <div className="
         relative z-20
-        min-h-[180px]
+        min-h-[200px]
         p-5 sm:p-6
         bg-[#151219]/95
         backdrop-blur-xl

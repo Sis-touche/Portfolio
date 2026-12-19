@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@layer base{
+  section[id]{
+    @apply scroll-mt-20;
+  }
+}
 /* :root {
   --text: #6b6375;
   --text-h: #08060d;

@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiX, FiArrowUpRight, FiPlay } from 'react-icons/fi';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { useTranslation } from '../../i18n';
 import data from '../../data/project.json';
 import { ProjectImages } from '../../config/projectImages';
-import { selectAllVideoProjects } from '../../slice/videoSlice';
+import { selectAllVideoProjects,setVideoProjects , type VideoProject, } from '../../slice/videoSlice';
 
 type ProjectCategory = 'uiux' | 'graphic' | 'dev' | 'video';
 
@@ -36,6 +36,10 @@ type DevProject = {
   image: keyof typeof ProjectImages;
   link:string;
 };
+
+
+type LightboxImage = { src: string; alt: string } | null;
+
 
 const uiuxProjects = data.uiux as unknown as UiuxProject[];
 const graphicProjects = data.graphic as unknown as GraphicItem[];
@@ -67,30 +71,45 @@ const itemVariants = {
   },
 };
 
-function AllProjects({ category, onClose }: Props) {
-  const { t } = useTranslation();
-  const videoProjects = useSelector(selectAllVideoProjects);
+  function AllProjects({ category, onClose }: Props) {
+    const { t } = useTranslation();
+    const videoProjects = useSelector(selectAllVideoProjects);
+    const dispatch = useDispatch();
 
-  // Bloque le scroll + fermeture avec Échap
-  useEffect(() => {
-    if (!category) return;
+    // Image affichée en grand écran (graphic uniquement)
+    const [lightbox, setLightbox] = useState<LightboxImage>(null);
 
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
+    const openLightbox = (src: string, alt: string) => setLightbox({ src, alt });
+    const closeLightbox = () => setLightbox(null);
 
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
+    useEffect(() => {
+      dispatch(setVideoProjects(data.video as VideoProject[]));
+    }, [dispatch]);
+
+    // Bloque le scroll + Échap (ferme d'abord l'image, puis le panneau)
+    useEffect(() => {
+        if (!category) return undefined;
+
+        document.body.style.overflow = 'hidden';
+        const onKey = (e: KeyboardEvent) => {
+          if (e.key !== 'Escape') return;
+          if (lightbox) setLightbox(null);
+          else onClose();
+        };
+        window.addEventListener('keydown', onKey);
+
+        return () => {
+          document.body.style.overflow = '';
+          window.removeEventListener('keydown', onKey);
+        };
+      }, [category, onClose, lightbox]);
+
+    const counts: Record<ProjectCategory, number> = {
+      uiux: uiuxProjects.length,
+      graphic: graphicProjects.length,
+      dev: devProjects.length,
+      video: videoProjects.length,
     };
-  }, [category, onClose]);
-
-  const counts: Record<ProjectCategory, number> = {
-    uiux: uiuxProjects.length,
-    graphic: graphicProjects.length,
-    dev: devProjects.length,
-    video: videoProjects.length,
-  };
 
   return (
     <AnimatePresence>
@@ -226,7 +245,28 @@ function AllProjects({ category, onClose }: Props) {
                         viewport={{ once: true, amount: 0.15 }}
                         className={`group rounded-2xl p-2 ${glass}`}
                       >
-                        <div className="flex min-h-[340px] items-center justify-center overflow-hidden rounded-xl bg-white/5 p-8">
+                        {/* <div className="flex min-h-[340px] items-center justify-center overflow-hidden rounded-xl bg-white/5 p-8">
+                          <img
+                            src={ProjectImages[project.photo]}
+                            alt={project.alt}
+                            loading="lazy"
+                            className="w-[clamp(180px,25vw,280px)] object-contain drop-shadow-2xl transition duration-700 group-hover:scale-105"
+                          />
+                        </div> */}
+
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Agrandir ${project.alt}`}
+                          onClick={() => openLightbox(ProjectImages[project.photo], project.alt)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openLightbox(ProjectImages[project.photo], project.alt);
+                            }
+                          }}
+                          className="flex min-h-[340px] cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-white/5 p-8"
+                        >
                           <img
                             src={ProjectImages[project.photo]}
                             alt={project.alt}
@@ -320,9 +360,9 @@ function AllProjects({ category, onClose }: Props) {
                         className={`overflow-hidden rounded-2xl p-2 ${glass}`}
                       >
                         <video
-                          src={project.video}
+                          src={ProjectImages[project.video]}
                           controls
-                          poster={project.thumbnail}
+                          poster={ProjectImages[project.thumbnail]}
                           preload="metadata"
                           className="aspect-video w-full rounded-xl bg-black object-cover"
                         />
@@ -361,6 +401,42 @@ function AllProjects({ category, onClose }: Props) {
                 </div>
               </div>
             </div>
+             {/* LIGHTBOX (graphic) */}
+            <AnimatePresence>
+              {lightbox && category === 'graphic' && (
+                <motion.div
+                  key="lightbox"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={lightbox.alt}
+                  className="fixed inset-0 z-[110] flex cursor-zoom-out items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={closeLightbox}
+                >
+                  <button
+                    onClick={closeLightbox}
+                    aria-label="Fermer l'image"
+                    className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition duration-300 hover:rotate-90 hover:border-purple-400 hover:bg-purple-500"
+                  >
+                    <FiX size={20} />
+                  </button>
+
+                  <motion.img
+                    src={lightbox.src}
+                    alt={lightbox.alt}
+                    className="max-h-[90vh] max-w-[95vw] cursor-default rounded-xl object-contain shadow-2xl"
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.9, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </motion.div>
       )}

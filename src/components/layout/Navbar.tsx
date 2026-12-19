@@ -5,9 +5,9 @@ import { FaArrowRight, FaBars, FaTimes } from 'react-icons/fa';
 
 const links = [
   { href: '#home', key: 'nav_home' },
-  { href: '#about', key: 'nav_about' },
   { href: '#services', key: 'nav_services' },
-  { href: '#work', key: 'nav_work' },
+  { href: '#uiux', key: 'nav_work' },
+  { href: '#about', key: 'nav_about' },
   { href: '#process', key: 'nav_process' },
   { href: '#testimonials', key: 'nav_testimonials' },
 ];
