@@ -18,7 +18,7 @@ type DevProject = {
 };
 
 // Données et constantes hors du composant
-const projects = (projectsData.dev as DevProject[]).slice(0, 4);
+const projects = (projectsData.dev as DevProject[]).slice(0, 3);
 
 function FeaturedWork() {
   const { t } = useTranslation();

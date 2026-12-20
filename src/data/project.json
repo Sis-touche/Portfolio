@@ -4,13 +4,13 @@
     "id": 1,
     "titleKey": "project_pokedex",
     "imageKey": "pokedex",
-    "link": "#"
+    "link": "https://www.figma.com/design/yNubvjFrKr6VzVNJRMr50b/Etude?t=2HBp5egwGCS4VGyx-1"
   },
   {
     "id": 2,
     "titleKey": "project_book_reading",
     "imageKey": "bookReading",
-    "link": "#"
+    "link": "https://www.figma.com/design/yNubvjFrKr6VzVNJRMr50b/Etude?t=2HBp5egwGCS4VGyx-1"
   },
   {
     "id": 3,
@@ -23,6 +23,25 @@
     "titleKey": "project_portfolio",
     "imageKey": "portfolio",
     "link": "https://www.figma.com/design/hujQvbThddS1IThD3q0mmg/Portfolio?node-id=0-1&t=kYHplyJ0pcvvMv49-1"
+  },
+  {
+    "id": 5,
+    "titleKey": "administratif_title",
+    "imageKey": "administratif",
+    "link": "https://www.figma.com/design/dPvNsLUKq3YwiGVVfXTa7p/Projet-Administratifs?node-id=2002-554&t=2HBp5egwGCS4VGyx-1"
+  },
+  
+  {
+    "id": 6,
+    "titleKey": "tsena_mlg",
+    "imageKey": "tsena",
+    "link": ""
+  },
+  {
+    "id": 7,
+    "titleKey": "work_scholar",
+    "imageKey": "scholar_ai",
+    "link": "https://www.figma.com/design/Hffbc8IAgDGDnyM5ezZ0sH/Scolar-AI?node-id=2-55&t=CiFyVi78IXI99bYQ-1"
   }
     ],
     "graphic":[
@@ -54,6 +73,33 @@
       "shadow": "drop-shadow-[0_10px_25px_rgba(147,51,234,0.4)]"
     },
     {
+      "photo": "rollup2",
+      "frame": "cadre4",
+      "alt": "Roll Up 2",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "rollup1",
+      "frame": "cadre4",
+      "alt": "Roll Up 1",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "rollup3",
+      "frame": "cadre4",
+      "alt": "Roll Up 3",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
       "photo": "p11b",
       "frame": "cadre4",
       "alt": "Effet Glass ",
@@ -81,24 +127,6 @@
       "shadow": "drop-shadow-[0_10px_25px_rgba(147,51,234,0.4)]"
     },
     {
-      "photo": "rollup1",
-      "frame": "cadre4",
-      "alt": "Roll Up 1",
-      "zoom": 0.77,
-      "position": "center",
-      "positionClass": "left-[60%] z-20",
-      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
-    },
-    {
-      "photo": "rollup2",
-      "frame": "cadre4",
-      "alt": "Roll Up 2",
-      "zoom": 0.77,
-      "position": "center",
-      "positionClass": "left-[60%] z-20",
-      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
-    },
-    {
       "photo": "flyers1",
       "frame": "cadre4",
       "alt": "Flyers  1",
@@ -111,6 +139,24 @@
       "photo": "flyers2",
       "frame": "cadre4",
       "alt": "Flyers 2",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "ilo",
+      "frame": "cadre2",
+      "alt": "Tee-shirt",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "stickers",
+      "frame": "cadre1",
+      "alt": "Stickers",
       "zoom": 0.77,
       "position": "center",
       "positionClass": "left-[60%] z-20",
@@ -141,6 +187,14 @@
     "gradTo": "to-indigo-200",
     "image": "vacc",
     "link":"#"
+  },
+  {
+    "titleKey": "me_folio",
+    "roleKey": "dev_folio",
+    "gradFrom": "from-blue-200",
+    "gradTo": "to-indigo-200",
+    "image": "me_folio",
+    "link":"https://github.com/Sis-touche/Portfolio"
   }
     ],
     "video": [

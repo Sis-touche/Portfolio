@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -19,6 +19,7 @@ import icons_lecture from '../../assets/Icon.png';
 import me from '../../assets/me.png';
 
 import Icons_gradient from '../ui/Icons_gradient';
+import ContactModal from '../layout/ContactModal';
 
 const stats = [
   { icon: <FaRegCalendarAlt size={20} />, value: 2, suffix: '', labelKey: 'stat_years' },
@@ -98,6 +99,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 function Hero() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
+  
 
   // Parallax de la photo selon la souris
   const mx = useMotionValue(0);
@@ -174,6 +178,7 @@ function Hero() {
         {/* boutons */}
         <motion.div variants={fadeUp} className="flex flex-wrap items-start gap-4">
           <motion.button
+            onClick={() => setIsContactOpen(true)}
             type="button"
             whileHover={{ y: -3, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
@@ -248,6 +253,10 @@ function Hero() {
           className="h-full w-full object-cover"
         />
       </motion.div>
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+      />
     </section>
   );
 }

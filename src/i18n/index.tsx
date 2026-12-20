@@ -37,11 +37,47 @@ const translations: Translations = {
     technologies:"Technologies I Master",
     title_dev_project :"Architecture ",
     title_dev_project_hightkight:"& Components React",
+    my_folio:"Mon portfolio",
+    dev_folio:"web designer and integrator",
+    administratif_title:"Online university registration platform",
+    tsena_mlg:"Simplified interface for Malagasy farmers",
+    // about
+    about_heading: "A Creative Partner for Modern Brands",
+    about_description: "I blend creativity, strategy, and technology to build digital experiences that not only look great but also drive real business growth.",
+    about_label: "ABOUT ME",
+    about_service_1: "Brand, UI/UX Design & Product Thinking",
+    about_service_2: "Clean & Scalable Web Development",
+    about_service_3: "Business-Focused Solutions",
+    about_button: "More About Me",
+    // form 
+    
+    // contact_title: "Let's Work Together",
+    contact_form_title: "Send me a message",
+    contact_name: "Name",
+    contact_name_placeholder: "Your name",
+    contact_email: "Email",
+    contact_email_placeholder: "you@example.com",
+    contact_message: "Message",
+    contact_message_placeholder: "Tell me about your project, timeline, and goals...",
+    contact_send: "Send Message",
 
-  
+    contact_description: "I'm always open to discussing new opportunities, creative projects, or partnerships. Whether you have a specific project in mind or just want to explore possibilities, I'd love to connect.",
 
+    contact_service_1: "Mobile & Web Development",
+    contact_service_2: "UI/UX Design",
+    contact_service_3: "Technical Consulting",
+    contact_service_4: "Speaking & Workshops",
 
+    contact_socials: "My Socials",
+    contact_footer: "Looking forward to connecting with you!",
 
+    contact_email_subject: "New portfolio contact",
+    contact_email_name: "Name",
+    contact_email_sender: "Email",
+    contact_email_message: "Message",
+    contact_sending: "Sending...",
+    contact_success: "Your message has been sent successfully!",
+    contact_error: "Something went wrong. Please try again.",
 
 
 
@@ -64,7 +100,7 @@ const translations: Translations = {
     hero_download_cv: 'Download CV',
     hero_trusted_by: 'Trusted by',
     hero_profile_alt: 'Profile',
-    about_heading: 'Designing with Empathy',
+    // about_heading: 'Designing with Empathy',
     about_subheading: 'Building with Purpose',
     about_desc: "I'm a digital product designer with 5+ years of experience turning complex problems into simple, intuitive and engaging experiences. I believe in user-centered design, clean aesthetics and thoughtful details.",
     about_more: 'More About Me',
@@ -175,8 +211,53 @@ const translations: Translations = {
     technologies:"Technologies que je maîtrise",
     title_dev_project :"Architecture ",
     title_dev_project_hightkight:"& Composants React",
+    dev_folio:"designeur et intégrateur web",
+    my_folio:"My portfolio",
+    administratif_title:"Plateforme d'inscription universitaire en ligne",
+    tsena_mlg:"Interface facilitée pour les agriculteurs malagasy",
+
+    // about 
+    about_heading: "Un partenaire créatif pour les marques modernes",
+    about_description: "Je combine créativité, stratégie et technologie pour concevoir des expériences numériques qui ne sont pas seulement esthétiques, mais qui génèrent également de la valeur pour les entreprises.",
+    about_label: "À PROPOS DE MOI",
+    about_service_1: "Branding, design UI/UX et réflexion produit",
+    about_service_2: "Développement web propre et évolutif",
+    about_service_3: "Solutions orientées business",
+    about_button: "En savoir plus",
+    // form
+
+    // contact_title: "Travaillons ensemble",
+    contact_form_title: "Envoyez-moi un message",
+    contact_name: "Nom",
+    contact_name_placeholder: "Votre nom",
+    contact_email: "Email",
+    contact_email_placeholder: "vous@exemple.com",
+    contact_message: "Message",
+    contact_message_placeholder: "Parlez-moi de votre projet, de vos objectifs...",
+    contact_send: "Envoyer le message",
+    contact_sending: "Envoi en cours...",
+    contact_success: "Votre message a été envoyé avec succès !",
+    contact_error: "Une erreur est survenue. Veuillez réessayer.",
 
 
+
+
+
+
+    contact_description: "Je suis toujours ouvert à discuter de nouvelles opportunités, de projets créatifs ou de collaborations. Que vous ayez un projet précis en tête ou souhaitiez simplement explorer des possibilités, n'hésitez pas à me contacter.",
+
+    contact_service_1: "Développement mobile & Web",
+    contact_service_2: "Design UI/UX",
+    contact_service_3: "Consulting technique",
+    contact_service_4: "Conférences & ateliers",
+
+    contact_socials: "Mes réseaux sociaux",
+    contact_footer: "Au plaisir de collaborer avec vous !",
+
+    contact_email_subject: "Nouveau contact portfolio",
+    contact_email_name: "Nom",
+    contact_email_sender: "Email",
+    contact_email_message: "Message",
 
 
 
@@ -200,7 +281,7 @@ const translations: Translations = {
     hero_download_cv: 'Télécharger CV',
     hero_trusted_by: 'Approuvé par',
     hero_profile_alt: 'Profil',
-    about_heading: 'Concevoir avec empathie',
+    // about_heading: 'Concevoir avec empathie',
     about_subheading: 'Construire avec un but',
     about_desc: "Je suis un designer produit digital avec plus de 5 ans d'expérience à transformer des problèmes complexes en expériences simples, intuitives et engageantes. Je crois au design centré utilisateur, à l'esthétique épurée et aux détails réfléchis.",
     about_more: 'En savoir plus sur moi',

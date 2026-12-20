@@ -23,8 +23,8 @@ const FeaturedWork = lazy(() => import('../components/sections/FeaturedWork'));
 const DevProject = lazy(() => import('../components/sections/Dev_project'));
 const VideoDesign = lazy(() => import('../components/sections/VideoDesign'));
 const MyToolsVideo = lazy(() => import('../components/layout/MyToolsVideo'));
+const AboutMe = lazy(()=> import('../components/sections/AboutMe')); 
 const Footer = lazy(() => import('../components/layout/Footer'));
-
 // amount bas : les sections hautes se déclenchent dès qu'elles apparaissent
 const AMOUNT = 0.1;
 
@@ -92,7 +92,9 @@ const Home_page = () => {
           <Reveal variants={fadeIn} amount={AMOUNT}>
             <MyToolsVideo />
           </Reveal>
-
+          <Reveal variants={fadeUp} amount={AMOUNT}>
+            <AboutMe />
+          </Reveal>
           <Reveal variants={fadeIn} amount={AMOUNT}>
             <Footer />
           </Reveal>

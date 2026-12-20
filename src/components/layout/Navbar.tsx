@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { useTranslation, LanguageSwitcher } from '../../i18n';
 import Af from '../../assets/SVG.svg';
 import { FaArrowRight, FaBars, FaTimes } from 'react-icons/fa';
+import ContactModal from './ContactModal';
+import { Reveal } from '../../config/AnimatedComponents';
+import { fadeUp } from '../../config/animations';
 
 const links = [
   { href: '#home', key: 'nav_home' },
@@ -16,7 +19,7 @@ function Navbar() {
   const { t } = useTranslation();
   const [activeLink, setActiveLink] = useState<string>('#home');
   const [isOpen, setIsOpen] = useState(false);
-
+  const [isContactOpen, setIsContactOpen] = useState(false);
   // Empêche le scroll de la page quand le menu mobile est ouvert
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -85,6 +88,7 @@ function Navbar() {
           <LanguageSwitcher />
           {/* bouton CTA : masqué sur mobile (repris dans le menu) */}
           <button
+          onClick={() => setIsContactOpen(true)}
             className="hidden sm:flex items-center gap-3 px-5 lg:px-6 py-2.5 lg:py-3 bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED]
               text-white rounded-full text-[14px] font-semibold transition shadow-sm hover:shadow-md"
           >
@@ -129,6 +133,7 @@ function Navbar() {
 
           {/* CTA dans le menu, visible seulement sur très petits écrans */}
           <button
+            onClick={() => setIsContactOpen(true)}
             className="sm:hidden mt-4 w-full flex items-center justify-center gap-3 px-6 py-3
               bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED]
               text-white rounded-full text-[14px] font-semibold shadow-sm"
@@ -138,6 +143,12 @@ function Navbar() {
           </button>
         </nav>
       </div>
+      <Reveal variants={fadeUp} amount={0.8}>
+        <ContactModal
+          isOpen={isContactOpen}
+          onClose={() => setIsContactOpen(false)}
+        />
+      </Reveal>
     </header>
   );
 }
