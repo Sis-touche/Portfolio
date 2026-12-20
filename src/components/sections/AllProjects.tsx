@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { useTranslation } from '../../i18n';
 import data from '../../data/project.json';
-import { ProjectImages } from '../../config/projectImages';
+import { ProjectImages,getProjectImage  } from '../../config/projectImages';
 import { selectAllVideoProjects,setVideoProjects , type VideoProject, } from '../../slice/videoSlice';
 
 type ProjectCategory = 'uiux' | 'graphic' | 'dev' | 'video';
@@ -360,9 +360,9 @@ const itemVariants = {
                         className={`overflow-hidden rounded-2xl p-2 ${glass}`}
                       >
                         <video
-                          src={ProjectImages[project.video]}
+                          src={getProjectImage(project.video)}
+                          poster={getProjectImage(project.thumbnail)}
                           controls
-                          poster={ProjectImages[project.thumbnail]}
                           preload="metadata"
                           className="aspect-video w-full rounded-xl bg-black object-cover"
                         />

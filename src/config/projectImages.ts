@@ -51,3 +51,10 @@ irooa,scholarai,vacc,me_folio,
 video,train,
 videothumb,trainthumb
 } as const ;
+
+export type ProjectImageKey = keyof typeof ProjectImages;
+
+export const getProjectImage = (key?: string): string | undefined =>
+  key && key in ProjectImages
+    ? ProjectImages[key as ProjectImageKey]
+    : undefined;
