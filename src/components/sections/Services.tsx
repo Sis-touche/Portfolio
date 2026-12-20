@@ -1,48 +1,55 @@
 import { LuPenTool } from 'react-icons/lu';
-import { useTranslation } from '../../i18n';
-import ServiceCard from '../ui/ServiceCard';
 import { FaCode } from 'react-icons/fa';
 import { RiPencilAiFill } from 'react-icons/ri';
 import { GoVideo } from 'react-icons/go';
 
+import { useTranslation } from '../../i18n';
+import ServiceCard from '../ui/ServiceCard';
+
+// Données statiques définies hors du composant : créées une seule fois,
+// et non recréées à chaque rendu.
 const services = [
   {
     icon: <LuPenTool size={25} />,
     titleKey: 'services_ui_ux',
     descKey: 'services_ui_ux_desc',
-    onclick:"#uiux"
-    
+    target: '#uiux',
   },
   {
-    icon: <FaCode size={25}/>,
+    icon: <FaCode size={25} />,
     titleKey: 'services_dev',
     descKey: 'services_dev_desc',
-    onclick:"#dev"
+    target: '#dev',
   },
   {
-    icon: <RiPencilAiFill size={25}/>,
+    icon: <RiPencilAiFill size={25} />,
     titleKey: 'services_graphic',
     descKey: 'services_graphic_desc',
-    onclick:"#graphic"
+    target: '#graphic',
   },
   {
-    icon:<GoVideo size={25}/>,
+    icon: <GoVideo size={25} />,
     titleKey: 'services_video',
     descKey: 'services_video_desc',
-    onclick:"#video"
+    target: '#video',
   },
 ];
 
 const Services = () => {
   const { t } = useTranslation();
+
   return (
-    <section  className=''>
-      <div className=' mx-auto'>
-        <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-4'>
-          {services.map((s, i) => (
-            <ServiceCard key={i} icon={s.icon} title={t(s.titleKey)} desc={t(s.descKey)} onClick={s.onclick} />
-          ))}
-        </div>
+    <section>
+      <div className="mx-auto grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => (
+          <ServiceCard
+            key={s.titleKey}
+            icon={s.icon}
+            title={t(s.titleKey)}
+            desc={t(s.descKey)}
+            onClick={s.target}
+          />
+        ))}
       </div>
     </section>
   );

@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import {
   motion,
   useMotionValue,
   useSpring,
   useTransform,
-  animate,
-  useInView,
+  
   useReducedMotion,
   type Variants,
 } from 'framer-motion';
@@ -16,10 +20,16 @@ import '@fontsource-variable/ancizar-serif';
 
 import { useTranslation } from '../../i18n';
 import icons_lecture from '../../assets/Icon.png';
-import me from '../../assets/me.png';
+import me from '../../assets/me.webp';
 
 import Icons_gradient from '../ui/Icons_gradient';
-import ContactModal from '../layout/ContactModal';
+import { Counter } from '../../config/AnimatedComponents';
+
+// La modale (et EmailJS) n'est chargée qu'au besoin : bundle initial plus léger
+const ContactModal = lazy(() => import('../layout/ContactModal'));
+const preloadContactModal = () => {
+  void import('../layout/ContactModal');
+};
 
 const stats = [
   { icon: <FaRegCalendarAlt size={20} />, value: 2, suffix: '', labelKey: 'stat_years' },
@@ -35,7 +45,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const container: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
   },
 };
 
@@ -62,7 +72,7 @@ const imageReveal: Variants = {
     opacity: 1,
     clipPath: 'inset(0 0 0% 0 round 24px)',
     scale: 1,
-    transition: { duration: 1.2, ease: EASE, delay: 0.3 },
+    transition: { duration: 1, ease: EASE, delay: 0.15 },
   },
 };
 
@@ -72,28 +82,6 @@ const lineGrow: Variants = {
   visible: { scaleX: 1, transition: { duration: 1, ease: EASE, delay: 0.9 } },
 };
 
-/* ---------- Compteur animé ---------- */
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (v) => Math.round(v));
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(count, value, { duration: 1.8, ease: 'easeOut', delay: 1 });
-    return () => controls.stop();
-  }, [inView, value, count]);
-
-  return (
-    <span ref={ref}>
-      <motion.span>{rounded}</motion.span>
-      {suffix}
-    </span>
-  );
-}
-
 /* ---------- Hero ---------- */
 
 function Hero() {
@@ -101,7 +89,8 @@ function Hero() {
   const reduceMotion = useReducedMotion();
   const [isContactOpen, setIsContactOpen] = useState(false);
 
-  
+  // Animations réduites : tout s'affiche directement, sans état initial caché
+  const initial = reduceMotion ? false : 'hidden';
 
   // Parallax de la photo selon la souris
   const mx = useMotionValue(0);
@@ -113,14 +102,15 @@ function Hero() {
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduceMotion) return;
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    // Souris uniquement : inutile sur écran tactile
+    if (reduceMotion || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - rect.left) / rect.width - 0.5);
     my.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const resetMouse = () => {
+  const resetPointer = () => {
     mx.set(0);
     my.set(0);
   };
@@ -133,7 +123,7 @@ function Hero() {
       {/* GAUCHE */}
       <motion.div
         variants={container}
-        initial="hidden"
+        initial={initial}
         animate="visible"
         className="mt-10 flex w-full max-w-[620px] flex-col items-start gap-5"
       >
@@ -179,6 +169,10 @@ function Hero() {
         <motion.div variants={fadeUp} className="flex flex-wrap items-start gap-4">
           <motion.button
             onClick={() => setIsContactOpen(true)}
+            // Précharge la modale dès que l'utilisateur s'approche du bouton
+            onMouseEnter={preloadContactModal}
+            onFocus={preloadContactModal}
+            onTouchStart={preloadContactModal}
             type="button"
             whileHover={{ y: -3, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
@@ -196,7 +190,7 @@ function Hero() {
             transition={{ type: 'spring', stiffness: 400, damping: 18 }}
             className="flex items-center gap-3 rounded-full border border-[#2E2833] bg-[#2E2833] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#f1f5f9] hover:text-[#2E2833]"
           >
-            <img src={icons_lecture} alt="" />
+            <img src={icons_lecture} alt="" aria-hidden="true" decoding="async" />
             <span>{t('hero_watch_intro')}</span>
           </motion.button>
         </motion.div>
@@ -214,15 +208,16 @@ function Hero() {
             {stats.map(({ icon, value, suffix, labelKey }, i) => (
               <motion.div
                 key={labelKey}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: EASE, delay: 1 + i * 0.12 }}
-                className="flex items-center justify-center gap-2 px-2"
+                // Mobile : icône au-dessus du texte ; à partir de sm : côte à côte
+                className="flex flex-col items-center justify-center gap-1 px-1 text-center sm:flex-row sm:gap-2 sm:px-2 sm:text-left"
               >
                 <Icons_gradient icon={icon} />
                 <div className="leading-6">
                   <p className="text-[24px] font-bold">
-                    <Counter value={value} suffix={suffix} />
+                    <Counter value={value} suffix={suffix} delay={1} />
                   </p>
                   <p className="text-[13px] font-medium">{t(labelKey)}</p>
                 </div>
@@ -235,28 +230,40 @@ function Hero() {
       {/* DROITE */}
       <motion.div
         variants={imageReveal}
-        initial="hidden"
+        initial={initial}
         animate="visible"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetMouse}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetPointer}
         style={{ perspective: 1000 }}
         className="aspect-[700/547] w-full max-w-[700px] overflow-hidden rounded-3xl lg:justify-self-end"
       >
         <motion.img
           src={me}
           alt="Profile"
+          width={700}
+          height={547}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          draggable={false}
           style={
             reduceMotion
               ? undefined
               : { x: imgX, y: imgY, rotateX, rotateY, scale: 1.06 }
           }
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover will-change-transform"
         />
       </motion.div>
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+
+      {/* Modale : montée uniquement quand elle est ouverte */}
+      {isContactOpen && (
+        <Suspense fallback={null}>
+          <ContactModal
+            isOpen={isContactOpen}
+            onClose={() => setIsContactOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

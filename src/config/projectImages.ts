@@ -1,11 +1,11 @@
-// uiux 
-import tsena from "../assets/uiux/tsena.png"
-import pokedex from '../assets/uiux/pokedex.png'
-import bookReading from '../assets/uiux/book-reading.png'
-import marketplace from '../assets/uiux/marketplace.png'
-import portfolio from '../assets/uiux/portfolio.png'
-import administratif from "../assets/uiux/admistratif.png"
-import scholar_ai from "../assets/uiux/Scholar_ai.png"
+// uiux
+import tsena from "../assets/uiux/tsena.webp"
+import pokedex from '../assets/uiux/pokedex.webp'
+import bookReading from '../assets/uiux/book-reading.webp'
+import marketplace from '../assets/uiux/marketplace.webp'
+import portfolio from '../assets/uiux/portfolio.webp'
+import administratif from "../assets/uiux/admistratif.webp"
+import scholar_ai from "../assets/uiux/Scholar_ai.webp"
 // graphisme
 import glass_woman from '../assets/photo_frame/glass_woman.webp'
 import hair from '../assets/photo_frame/hair.webp'
@@ -16,7 +16,7 @@ import affiche from '../assets/photo_frame/com/Affiche.webp'
 import bache from '../assets/photo_frame/com/bache.webp'
 import rollup1 from '../assets/photo_frame/com/roll_up1.webp'
 import rollup2 from '../assets/photo_frame/com/roll_up2.webp'
-import rollup3 from '../assets/photo_frame/com/rollup3.png'
+import rollup3 from '../assets/photo_frame/com/rollup3.webp'
 import flyers1 from '../assets/photo_frame/com/flyers (1).webp'
 import flyers2 from '../assets/photo_frame/com/flyers (2).webp'
 import ilo from '../assets/photo_frame/com/tee-shirt_irooa_final.webp'
@@ -29,7 +29,7 @@ import cadre4 from '../assets/photo_frame/Cadre4.png'
 
 // video
 import video from '../assets/video_works/video/video.mp4'
-import videothumb from '../assets/video_works/thumbnail/videothumb.png'
+import videothumb from '../assets/video_works/thumbnail/videothumb.webp'
 import train from '../assets/video_works/video/train.mp4'
 import trainthumb from '../assets/video_works/thumbnail/téléchargement.jfif'
 
@@ -38,7 +38,7 @@ import trainthumb from '../assets/video_works/thumbnail/téléchargement.jfif'
 import irooa from '../assets/dev_works/irooa.webp'
 import scholarai from '../assets/dev_works/scholarai.png'
 import vacc from '../assets/dev_works/vacc.png'
-import me_folio from '../assets/dev_works/me_folio.png'
+import me_folio from '../assets/dev_works/me_folio.webp'
 
 export const ProjectImages = {
     // uiux
