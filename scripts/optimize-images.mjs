@@ -9,25 +9,25 @@ const QUALITY = 80;          // qualité WebP
 const MIN_SIZE = 150 * 1024; // on ne touche que les fichiers > 150 Ko
 const EXT = new Set(['.png', '.jpg', '.jpeg', '.jfif']);
 
-function* walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(full);
-    else yield full;
-  }
-}
-
-// function* walk(p) {
-//   if (fs.statSync(p).isFile()) {
-//     yield p;
-//     return;
-//   }
-//   for (const entry of fs.readdirSync(p, { withFileTypes: true })) {
-//     const full = path.join(p, entry.name);
+// function* walk(dir) {
+//   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+//     const full = path.join(dir, entry.name);
 //     if (entry.isDirectory()) yield* walk(full);
 //     else yield full;
 //   }
 // }
+
+function* walk(p) {
+  if (fs.statSync(p).isFile()) {
+    yield p;
+    return;
+  }
+  for (const entry of fs.readdirSync(p, { withFileTypes: true })) {
+    const full = path.join(p, entry.name);
+    if (entry.isDirectory()) yield* walk(full);
+    else yield full;
+  }
+}
 
 if (!fs.existsSync(ROOT)) {
   console.error(`Dossier introuvable : ${ROOT}`);
