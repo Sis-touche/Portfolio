@@ -1,4 +1,12 @@
-import { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 export type Language = 'en' | 'fr';
 
@@ -10,7 +18,7 @@ const translations: Translations = {
     hero_available: 'Available for Freelance',
     hero_title_1: 'Designing Digital Experiences That',
     hero_title_highlight: 'Drive Results',
-    hero_description: "I'm a freelance designer & developer helping brands build modern, high-performing websites and digital products.",
+    hero_description: "I'm a graphic & UI/UX designer and developer crafting impactful visuals, modern websites, and digital products.",
     hero_hire_me: 'Hire Me',
     hero_watch_intro: 'Watch Intro',
     i_capable :'What am I capable of',
@@ -23,10 +31,12 @@ const translations: Translations = {
     project_description:"Explore our creative projects that make an impact.",
     view_all:"View All Projects",
     whatch :"Watch the showreel",
+    video_title:"Video Work",
      // Latest Work
     latest_work: 'Latest Work',
     latest_work_description: 'Explore my recent projects',
     view_project: 'View project',
+    video_title_hightlight:"",
 
     project_pokedex: 'Pokedex',
     project_book_reading: 'Book Reading',
@@ -34,7 +44,8 @@ const translations: Translations = {
     project_portfolio: 'Portfolio',
     my_tools: 'My Tools',
     my_skills:'MY SKILLS',
-    technologies:"Technologies I Master",
+    technologies:"Technologies",
+    i_master:"I Master",
     title_dev_project :"Architecture ",
     title_dev_project_hightkight:"& Components React",
     my_folio:"Mon portfolio",
@@ -113,7 +124,7 @@ const translations: Translations = {
     tools_title: 'Tools & Skills I Use',
     tools_subtitle: 'My design and prototyping toolkit.',
     work_title: 'Some of My Recent Work',
-    work_subtitle: 'Selected work',
+    work_subtitle: 'Some of my recent work',
     work_view_all: 'View All Projects',
     work_view_project: 'View project',
     process_title: 'My Process I Follow',
@@ -184,7 +195,7 @@ const translations: Translations = {
     hero_available: 'Disponible pour des missions freelance',
     hero_title_1: 'Concevoir des expériences digitales qui',
     hero_title_highlight: 'génèrent des résultats',
-    hero_description: "Je suis designer & développeur freelance et j'aide les marques à créer des sites web et produits digitaux modernes et performants.",
+    hero_description: "Je suis designer graphique et UI/UX ainsi que développeur ; je conçois des visuels percutants, des sites web modernes et des produits numériques.",
     hero_hire_me: 'Me recruter',
     hero_watch_intro: "Voir l'intro",
     i_capable :'De quoi suis-je capable ',
@@ -208,14 +219,16 @@ const translations: Translations = {
     project_portfolio: 'Portfolio',
     my_tools: 'Mes outils',
     my_skills:'Mes compétences',
-    technologies:"Technologies que je maîtrise",
+    technologies:"Technologies que",
+    i_master:"je maîtrise",
     title_dev_project :"Architecture ",
     title_dev_project_hightkight:"& Composants React",
     dev_folio:"designeur et intégrateur web",
     my_folio:"My portfolio",
     administratif_title:"Plateforme d'inscription universitaire en ligne",
     tsena_mlg:"Interface facilitée pour les agriculteurs malagasy",
-
+    video_title:"Travail vidéo",
+    video_title_hightlight:"",
     // about 
     about_heading: "Un partenaire créatif pour les marques modernes",
     about_description: "Je combine créativité, stratégie et technologie pour concevoir des expériences numériques qui ne sont pas seulement esthétiques, mais qui génèrent également de la valeur pour les entreprises.",
@@ -320,7 +333,7 @@ const translations: Translations = {
     contact_form_project: 'Votre projet',
     contact_form_message: 'Votre message',
     contact_form_submit: 'Envoyer le message',
-    footer_copyright: '© 2026 Aarav Singh. Tous droits réservés.',
+    footer_copyright: '© RAKOTOARIMANGA Avotraina Fanantenana.',
     footer_privacy: 'Confidentialité',
     footer_terms: 'Conditions',
     lang_switcher: 'Langue',
@@ -365,30 +378,61 @@ const translations: Translations = {
 
 type TranslationKey = keyof typeof translations.en;
 
-const I18nContext = createContext<{ t: (key: TranslationKey) => string; lang: Language; setLang: (lang: Language) => void } | null>(null);
+const STORAGE_KEY = 'portfolio-lang';
+const DEFAULT_LANG: Language = 'en';
 
-export const I18nProvider = ({ children }: { children: React.ReactNode }) => {
-  const [lang, setLangState] = useState<Language>('en');
+const isLanguage = (value: unknown): value is Language =>
+  value === 'en' || value === 'fr';
 
+// Langue sauvegardée lue AVANT le premier rendu : plus de flash en anglais
+// suivi d'un passage en français, ni de second rendu au chargement.
+const getInitialLang = (): Language => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isLanguage(saved)) return saved;
+  } catch {
+    // localStorage indisponible (navigation privée, etc.) : langue par défaut
+  }
+  return DEFAULT_LANG;
+};
+
+type I18nContextValue = {
+  t: (key: TranslationKey) => string;
+  lang: Language;
+  setLang: (lang: Language) => void;
+};
+
+const I18nContext = createContext<I18nContextValue | null>(null);
+
+export const I18nProvider = ({ children }: { children: ReactNode }) => {
+  const [lang, setLangState] = useState<Language>(getInitialLang);
+
+  // Indique la langue au navigateur (accessibilité, lecteurs d'écran, SEO)
   useEffect(() => {
-    const saved = localStorage.getItem('portfolio-lang') as Language | null;
-    if (saved && (saved === 'en' || saved === 'fr')) {
-      setLangState(saved);
-    }
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);
-    localStorage.setItem('portfolio-lang', next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // ignoré : la langue reste valable pour la session
+    }
   }, []);
 
-  const t = useCallback((key: TranslationKey) => translations[lang][key], [lang]);
-
-  return (
-    <I18nContext.Provider value={{ t, lang, setLang }}>
-      {children}
-    </I18nContext.Provider>
+  // Si une clé manque dans la langue choisie : anglais, puis la clé elle-même
+  // (au lieu d'afficher un texte vide)
+  const t = useCallback(
+    (key: TranslationKey) =>
+      translations[lang][key] ?? translations[DEFAULT_LANG][key] ?? key,
+    [lang],
   );
+
+  // Valeur mémorisée : les composants ne se redessinent que si la langue change
+  const value = useMemo(() => ({ t, lang, setLang }), [t, lang, setLang]);
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 };
 
 export const useTranslation = () => {
@@ -401,13 +445,16 @@ export const useTranslation = () => {
 
 export const LanguageSwitcher = () => {
   const { lang, setLang } = useTranslation();
+  const next: Language = lang === 'en' ? 'fr' : 'en';
+
   return (
     <button
-      onClick={() => setLang(lang === 'en' ? 'fr' : 'en')}
-      className='px-[13px] py-[8px] bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED]
-        rounded-full text-[14px] font-semibold text-white '
+      type="button"
+      onClick={() => setLang(next)}
+      aria-label={lang === 'en' ? 'Passer en français' : 'Switch to English'}
+      className="rounded-full bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED] px-[13px] py-[8px] text-[14px] font-semibold text-white"
     >
-      <span>{lang === 'en' ? 'FR' : 'EN'}</span>
+      <span>{next.toUpperCase()}</span>
     </button>
   );
 };

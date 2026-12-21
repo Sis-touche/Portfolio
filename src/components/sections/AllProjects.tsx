@@ -11,7 +11,7 @@ import {
   setVideoProjects,
   type VideoProject,
 } from '../../slice/videoSlice';
-
+import { useHistoryBack } from '../../config/useHistoryBack';
 type ProjectCategory = 'uiux' | 'graphic' | 'dev' | 'video';
 
 type Props = {
@@ -74,62 +74,6 @@ const itemVariants = {
     transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
-
-/* ------------------------------------------------------------------ */
-/* Bouton "retour" du navigateur / du téléphone                        */
-/* ------------------------------------------------------------------ */
-
-const MODAL_KEY = '__modal';
-
-/**
- * Quand `active` passe à true, ajoute une entrée dans l'historique.
- * Le bouton retour retire cette entrée et appelle `onBack` : la modale se
- * ferme au lieu de quitter le site.
- * La fonction retournée est à utiliser pour TOUTE fermeture (croix, Échap,
- * clic sur le fond) afin de garder l'historique cohérent.
- */
-function useHistoryBack(active: boolean, onBack: () => void) {
-  const token = useRef<string | null>(null);
-  const onBackRef = useRef(onBack);
-
-  useEffect(() => {
-    onBackRef.current = onBack;
-  });
-
-  useEffect(() => {
-    if (!active) {
-      token.current = null;
-      return undefined;
-    }
-
-    // Une seule entrée par ouverture (évite le doublon du mode StrictMode)
-    if (!token.current) {
-      token.current = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      window.history.pushState(
-        { ...window.history.state, [MODAL_KEY]: token.current },
-        '',
-      );
-    }
-
-    const handlePop = () => {
-      const current = token.current;
-      if (!current) return;
-      // Si notre entrée est toujours la courante, c'est une entrée plus récente
-      // (ex. la lightbox) qui vient d'être retirée : on ne ferme rien ici.
-      if (window.history.state?.[MODAL_KEY] === current) return;
-      token.current = null;
-      onBackRef.current();
-    };
-
-    window.addEventListener('popstate', handlePop);
-    return () => window.removeEventListener('popstate', handlePop);
-  }, [active]);
-
-  return useCallback(() => {
-    if (token.current) window.history.back(); // déclenche popstate puis onBack
-    else onBackRef.current();
-  }, []);
-}
 
 /* ------------------------------------------------------------------ */
 /* Composant                                                           */

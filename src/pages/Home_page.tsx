@@ -1,5 +1,5 @@
-
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
+import type { Variants } from 'framer-motion';
 
 import '@fontsource-variable/plus-jakarta-sans';
 
@@ -11,7 +11,6 @@ import Separator from '../components/ui/separator';
 // Animations
 import { Reveal, ScrollProgressBar } from '../config/AnimatedComponents';
 import { fadeIn, fadeUp } from '../config/animations';
-
 // Sections chargées à la demande (Code Splitting)
 const Perspectives = lazy(() => import('../components/sections/Perspectives'));
 const Services = lazy(() => import('../components/sections/Services'));
@@ -26,30 +25,59 @@ const VideoDesign = lazy(() => import('../components/sections/VideoDesign'));
 const MyToolsVideo = lazy(() => import('../components/layout/MyToolsVideo'));
 const AboutMe = lazy(() => import('../components/sections/AboutMe'));
 const Footer = lazy(() => import('../components/layout/Footer'));
+// 1. avec les autres imports lazy
+const ParticleBackground = lazy(() => import('../components/ui/ParticleBackground'));
 
-// Configuration des animations
+// Part de la section visible avant de déclencher son apparition
 const AMOUNT = 0.1;
 
-// Fallback léger pour éviter les changements brusques de mise en page
-const SectionFallback = ({ height = 100 }: { height?: number }) => (
-  <div
-    aria-hidden="true"
-    style={{ minHeight: `${height}px` }}
-  />
+type SectionProps = {
+  children: ReactNode;
+  /** Classes Tailwind de hauteur minimale, affichées pendant le chargement de la section */
+  placeholder: string;
+  variants?: Variants;
+  /** false si la section possède déjà ses propres animations d'apparition */
+  reveal?: boolean;
+};
+
+/**
+ * Regroupe Suspense (chargement) et Reveal (apparition au scroll).
+ * Le placeholder réserve de la place pour limiter les sauts de mise en page.
+ */
+const Section = ({
+  children,
+  placeholder,
+  variants = fadeUp,
+  reveal = true,
+}: SectionProps) => (
+  <Suspense fallback={<div aria-hidden="true" className={placeholder} />}>
+    {reveal ? (
+      <Reveal variants={variants} amount={AMOUNT}>
+        {children}
+      </Reveal>
+    ) : (
+      children
+    )}
+  </Suspense>
 );
 
 const Home_page = () => {
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] font-[Plus_Jakarta_Sans] text-[#2E2833] antialiased selection:bg-indigo-200 selection:text-indigo-900">
-
+    // overflow-x-clip : empêche tout défilement horizontal de la page (cadres, ombres,
+    // éléments décalés), sans casser le header collant (contrairement à overflow-hidden)
+    <div className="relative z-10 min-h-screen overflow-x-clip bg-[#f8fafc] font-['Plus_Jakarta_Sans_Variable',system-ui,sans-serif] text-[#2E2833] antialiased selection:bg-indigo-200 selection:text-indigo-900">
+      {/* animation particule arriere plan */}
+      <Suspense fallback={null}>
+        <ParticleBackground />
+      </Suspense>
       {/* Barre de progression */}
       <ScrollProgressBar />
 
       {/* Navigation */}
       <Navbar />
 
-      <div className="flex flex-col gap-3 px-12">
-
+      {/* Marges latérales adaptées : 16 px sur mobile, 32 px sur tablette, 48 px sur desktop */}
+      <div className="flex flex-col gap-3 px-4 sm:px-8 lg:px-12">
         {/* Hero */}
         <Hero />
 
@@ -59,101 +87,74 @@ const Home_page = () => {
         </Reveal>
 
         {/* Perspectives */}
-        <Suspense fallback={<SectionFallback height={150} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <Perspectives />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[260px] md:min-h-[130px]">
+          <Perspectives />
+        </Section>
 
         {/* Services */}
-        <Suspense fallback={<SectionFallback height={150} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <Services />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[700px] sm:min-h-[360px] lg:min-h-[200px]">
+          <Services />
+        </Section>
 
         {/* Séparateur projets */}
         <Reveal variants={fadeIn} amount={AMOUNT}>
           <Separator name="my_projects" />
         </Reveal>
 
-        {/* Latest Work */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <LatestWork />
-          </Reveal>
-        </Suspense>
+        {/* Latest Work (UI / UX) */}
+        <Section placeholder="min-h-[1400px] sm:min-h-[700px] lg:min-h-[380px]">
+          <LatestWork />
+        </Section>
 
         {/* Outils */}
-        <Suspense fallback={<SectionFallback height={100} />}>
-          <Reveal variants={fadeIn} amount={AMOUNT}>
-            <MyTools />
-          </Reveal>
-        </Suspense>
+        <Section variants={fadeIn} placeholder="min-h-[140px] lg:min-h-[100px]">
+          <MyTools />
+        </Section>
 
         {/* UI / UX */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <UIUX_projects />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[620px] md:min-h-[480px]">
+          <UIUX_projects />
+        </Section>
 
         {/* Graphic Design */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <GraphicDesign />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[900px] lg:min-h-[480px]">
+          <GraphicDesign />
+        </Section>
 
         {/* Outils Graphic Design */}
-        <Suspense fallback={<SectionFallback height={100} />}>
-          <Reveal variants={fadeIn} amount={AMOUNT}>
-            <MyToolsGraphic />
-          </Reveal>
-        </Suspense>
+        <Section variants={fadeIn} placeholder="min-h-[160px] lg:min-h-[100px]">
+          <MyToolsGraphic />
+        </Section>
 
-        {/* Featured Work */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <FeaturedWork />
-          </Reveal>
-        </Suspense>
+        {/* Featured Work : en-tête, compétences et cartes s'animent déjà seuls */}
+        <Section reveal={false} placeholder="min-h-[1800px] md:min-h-[1400px] lg:min-h-[1000px]">
+          <FeaturedWork />
+        </Section>
 
         {/* Développement */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <DevProject />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[600px] md:min-h-[460px]">
+          <DevProject />
+        </Section>
 
-        {/* Vidéo */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <VideoDesign />
-          </Reveal>
-        </Suspense>
+        {/* Vidéo : les 3 colonnes s'animent déjà seules */}
+        <Section reveal={false} placeholder="min-h-[900px] md:min-h-[520px]">
+          <VideoDesign />
+        </Section>
 
         {/* Outils vidéo */}
-        <Suspense fallback={<SectionFallback height={100} />}>
-          <Reveal variants={fadeIn} amount={AMOUNT}>
-            <MyToolsVideo />
-          </Reveal>
-        </Suspense>
+        <Section variants={fadeIn} placeholder="min-h-[100px]">
+          <MyToolsVideo />
+        </Section>
 
         {/* À propos */}
-        <Suspense fallback={<SectionFallback height={200} />}>
-          <Reveal variants={fadeUp} amount={AMOUNT}>
-            <AboutMe />
-          </Reveal>
-        </Suspense>
+        <Section placeholder="min-h-[520px] md:min-h-[300px]">
+          <AboutMe />
+        </Section>
 
         {/* Footer */}
-        <Suspense fallback={<SectionFallback height={100} />}>
-          <Reveal variants={fadeIn} amount={AMOUNT}>
-            <Footer />
-          </Reveal>
-        </Suspense>
-
+        <Section variants={fadeIn} placeholder="min-h-[100px]">
+          <Footer />
+        </Section>
       </div>
     </div>
   );

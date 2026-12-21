@@ -16,8 +16,8 @@ const links = [
   { href: '#services', key: 'nav_services' },
   { href: '#uiux', key: 'nav_work' },
   { href: '#about', key: 'nav_about' },
-  { href: '#process', key: 'nav_process' },
-  { href: '#testimonials', key: 'nav_testimonials' },
+  // { href: '#process', key: 'nav_process' },
+  // { href: '#testimonials', key: 'nav_testimonials' },
 ];
 
 function Navbar() {
@@ -87,7 +87,7 @@ function Navbar() {
               Fanantenana Avotraina
             </p>
             <p className="truncate text-[11px] font-normal text-[#8E30D6] sm:text-[12.5px]">
-              Freelance Designer & Developer
+              Graphic & Designer & Developer
             </p>
           </div>
         </div>

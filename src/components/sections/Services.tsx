@@ -47,7 +47,7 @@ const Services = () => {
             icon={s.icon}
             title={t(s.titleKey)}
             desc={t(s.descKey)}
-            onClick={s.target}
+            href={s.target}
           />
         ))}
       </div>
