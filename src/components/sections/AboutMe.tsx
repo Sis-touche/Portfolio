@@ -2,7 +2,7 @@ import { BiCheck } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
 
 import { useTranslation } from '../../i18n';
-
+import CVViewer from '../layout/CVViewer';
 // Constante hors du composant : créée une seule fois
 const services = ['about_service_1', 'about_service_2', 'about_service_3'];
 
@@ -55,7 +55,7 @@ const AboutMe = () => {
 
           {/* Bouton */}
           <div>
-            <button
+            {/* <button
               type="button"
               onClick={() => {
                 document.getElementById('about')?.scrollIntoView({
@@ -70,7 +70,21 @@ const AboutMe = () => {
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
               />
-            </button>
+            </button> */}
+            {/* Bouton About Me : ouvre le CV */}
+            {/* Bouton About Me : ouvre le CV */}
+            <CVViewer
+              trigger={
+                <>
+                  {t('about_button')}
+
+                  <BsArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  />
+                </>
+              }
+            />
           </div>
         </div>
       </div>

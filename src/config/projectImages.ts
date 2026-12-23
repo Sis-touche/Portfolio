@@ -20,7 +20,7 @@ import rollup3 from '../assets/photo_frame/com/rollup3.webp'
 import flyers1 from '../assets/photo_frame/com/flyers (1).webp'
 import flyers2 from '../assets/photo_frame/com/flyers (2).webp'
 import ilo from '../assets/photo_frame/com/tee-shirt_irooa_final.webp'
-import stickers from '../assets/photo_frame/com/Stickers_page-0001.webp'
+import stickers from '../assets/photo_frame/com/Stickers.webp'
 import cadre1 from '../assets/photo_frame/Cadre.svg'
 import cadre2 from '../assets/photo_frame/Cadre.png'
 import cadre3 from '../assets/photo_frame/Cadre3.png'
@@ -41,6 +41,9 @@ import scholarai from '../assets/dev_works/scholarai.png'
 import vacc from '../assets/dev_works/vacc.png'
 import me_folio from '../assets/dev_works/me_folio.webp'
 
+// cv
+import cv from '../assets/cv/CV_Design_Fanantenana.pdf'
+
 export const ProjectImages = {
     // uiux
 pokedex,bookReading,marketplace,portfolio,tsena,administratif,scholar_ai,stickers,
@@ -51,7 +54,9 @@ cadre1,cadre2,cadre3,cadre4,
 irooa,scholarai,vacc,me_folio,
 // video
 video,train,
-videothumb,trainthumb
+videothumb,trainthumb,
+// cv
+cv
 } as const ;
 
 export type ProjectImageKey = keyof typeof ProjectImages;

@@ -165,7 +165,16 @@
     {
       "photo": "newyears",
       "frame": "cadre1",
-      "alt": "New Chapter",
+      "alt": "New Chapter 2027",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "stickers",
+      "frame": "cadre1",
+      "alt": "Stockers",
       "zoom": 0.77,
       "position": "center",
       "positionClass": "left-[60%] z-20",
