@@ -32,7 +32,8 @@ import video from '../assets/video_works/video/video.mp4'
 import videothumb from '../assets/video_works/thumbnail/videothumb.webp'
 import train from '../assets/video_works/video/train.mp4'
 import trainthumb from '../assets/video_works/thumbnail/téléchargement.jfif'
-
+import eclairage from '../assets/photo_frame/eclairage.webp';
+import newyears from '../assets/photo_frame/New_chapter2027.webp'
 
 // dev
 import irooa from '../assets/dev_works/irooa.webp'
@@ -44,7 +45,7 @@ export const ProjectImages = {
     // uiux
 pokedex,bookReading,marketplace,portfolio,tsena,administratif,scholar_ai,stickers,
 // grapgic
-glass_woman,hair,sandratra,p11b,affiche,bache,rollup1,rollup2,flyers1,flyers2,ilo,rollup3,
+glass_woman,hair,sandratra,p11b,affiche,bache,rollup1,rollup2,flyers1,flyers2,ilo,rollup3,eclairage,newyears,
 cadre1,cadre2,cadre3,cadre4,
 // dev
 irooa,scholarai,vacc,me_folio,
