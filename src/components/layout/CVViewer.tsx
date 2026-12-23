@@ -69,24 +69,12 @@ export default function CVViewer({ trigger }: CVViewerProps) {
   return (
     <>
       {/* Bouton d'ouverture */}
-      {/* <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/20 transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-purple-500/40 motion-reduce:transition-none motion-reduce:hover:scale-100"
-      >
-        <FiFileText size={18} aria-hidden="true" />
-        {t('cv_view')}
-        <FiEye
-          size={15}
-          aria-hidden="true"
-          className="transition-transform group-hover:scale-110 motion-reduce:transition-none"
-        />
-      </button> */}
+      
      <button
         ref={openBtnRef}
         type="button"
         onClick={() => setIsOpen(true)}
-        className="group flex items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors duration-300 hover:border-purple-500 hover:bg-purple-600"
+        className="group flex items-center gap-3 rounded-full bg-gradient-to-br from-[#A855F7] via-[#8B5CF6] to-[#7C3AED] px-6 py-3 text-[14px] font-semibold text-white shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/40"
         >
         {trigger ?? (
             <>

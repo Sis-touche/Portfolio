@@ -55,23 +55,6 @@ const AboutMe = () => {
 
           {/* Bouton */}
           <div>
-            {/* <button
-              type="button"
-              onClick={() => {
-                document.getElementById('about')?.scrollIntoView({
-                  behavior: 'smooth',
-                });
-              }}
-              className="group flex items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors duration-300 hover:border-purple-500 hover:bg-purple-600"
-            >
-              {t('about_button')}
-
-              <BsArrowRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-              />
-            </button> */}
-            {/* Bouton About Me : ouvre le CV */}
             {/* Bouton About Me : ouvre le CV */}
             <CVViewer
               trigger={

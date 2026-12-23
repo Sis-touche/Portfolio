@@ -24,6 +24,8 @@ import me from '../../assets/me.webp';
 
 import Icons_gradient from '../ui/Icons_gradient';
 import { Counter } from '../../config/AnimatedComponents';
+import CVViewer from '../layout/CVViewer';
+import { BsArrowRight } from 'react-icons/bs';
 
 // La modale (et EmailJS) n'est chargée qu'au besoin : bundle initial plus léger
 const ContactModal = lazy(() => import('../layout/ContactModal'));
@@ -167,6 +169,34 @@ function Hero() {
 
         {/* boutons */}
         <motion.div variants={fadeUp} className="flex flex-wrap items-start gap-4">
+          <motion.div
+            // initial={{ opacity: 0, y: 20 }}
+            // whileInView={{ opacity: 1, y: 0 }}
+            // transition={{ duration: 0.6, ease: 'easeOut' }}
+            // viewport={{ once: true }}
+            // whileHover={{ y: -3, scale: 1.03 }}
+            // whileTap={{ scale: 0.96 }}
+            onMouseEnter={preloadContactModal}
+            onFocus={preloadContactModal}
+            onTouchStart={preloadContactModal}
+            whileHover={{ y: -3, scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+          >
+            <CVViewer
+              trigger={
+                <>
+                  {t('about_button')}
+
+                  <BsArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  />
+                </>
+              }
+            />
+          </motion.div>
+
           <motion.button
             onClick={() => setIsContactOpen(true)}
             // Précharge la modale dès que l'utilisateur s'approche du bouton

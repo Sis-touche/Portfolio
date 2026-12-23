@@ -89,7 +89,15 @@ const translations: Translations = {
     contact_sending: "Sending...",
     contact_success: "Your message has been sent successfully!",
     contact_error: "Something went wrong. Please try again.",
-
+    // view cv 
+    cv_view: "View my CV",
+    cv_back: "Go back",
+    cv_title: "My Curriculum Vitae",
+    cv_subtitle: "Graphic Designer & Web Developer",
+    cv_download: "Download",
+    cv_open: "Open in a new tab",
+    cv_close: "Close",
+    cv_fallback: "Your browser does not support displaying the CV directly on this page. You can open it in a new tab or download it to view it.",
 
 
 
@@ -251,7 +259,7 @@ const translations: Translations = {
     contact_sending: "Envoi en cours...",
     contact_success: "Votre message a été envoyé avec succès !",
     contact_error: "Une erreur est survenue. Veuillez réessayer.",
-
+    // 
 
 
 
@@ -271,7 +279,15 @@ const translations: Translations = {
     contact_email_name: "Nom",
     contact_email_sender: "Email",
     contact_email_message: "Message",
-
+    // view cv 
+    cv_view: "Voir mon CV",
+    cv_back: "Retour",
+    cv_title: "Mon Curriculum Vitae",
+    cv_subtitle: "Designer graphique & Développeur Web",
+    cv_download: "Télécharger",
+    cv_open: "Ouvrir dans un nouvel onglet",
+    cv_close: "Fermer",
+    cv_fallback: "Votre navigateur ne permet pas d'afficher le CV directement sur cette page. Vous pouvez l'ouvrir dans un nouvel onglet ou le télécharger pour le consulter.",
 
 
 
