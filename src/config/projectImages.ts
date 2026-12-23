@@ -11,6 +11,9 @@ import glass_woman from '../assets/photo_frame/glass_woman.webp'
 import hair from '../assets/photo_frame/hair.webp'
 import sandratra from '../assets/photo_frame/sandratra.webp'
 import p11b from '../assets/photo_frame/p11b.webp'
+import eclairage from '../assets/photo_frame/eclairage.webp';
+import newyears from '../assets/photo_frame/New_chapter2027.webp';
+
 
 import affiche from '../assets/photo_frame/com/Affiche.webp'
 import bache from '../assets/photo_frame/com/bache.webp'
@@ -30,10 +33,9 @@ import cadre4 from '../assets/photo_frame/Cadre4.png'
 // video
 import video from '../assets/video_works/video/video.mp4'
 import videothumb from '../assets/video_works/thumbnail/videothumb.webp'
-import train from '../assets/video_works/video/train.mp4'
-import trainthumb from '../assets/video_works/thumbnail/téléchargement.jfif'
-import eclairage from '../assets/photo_frame/eclairage.webp';
-import newyears from '../assets/photo_frame/New_chapter2027.webp'
+import promo from '../assets/video_works/video/Media1-opt.mp4';
+import promothumb from "../assets/video_works/thumbnail/mediathumb.webp";
+
 
 // dev
 import irooa from '../assets/dev_works/irooa.webp'
@@ -53,8 +55,8 @@ cadre1,cadre2,cadre3,cadre4,
 // dev
 irooa,scholarai,vacc,me_folio,
 // video
-video,train,
-videothumb,trainthumb,
+video,promo,
+videothumb,promothumb,
 // cv
 cv
 } as const ;

@@ -219,14 +219,14 @@
     {
       "id": 1,
       "title": "Video Editing Project",
-      "thumbnail": "/videos/project-thumbnail.jpg",
+      "thumbnail": "videothumb",
       "video": "video"
     },
     {
       "id": 2,
       "title": "Motion Design",
-      "thumbnail": "trainthumb",
-      "video": "train"
+      "thumbnail": "promothumb",
+      "video": "promo"
     }
   ]
 
