@@ -174,7 +174,25 @@
     {
       "photo": "stickers",
       "frame": "cadre1",
-      "alt": "Stockers",
+      "alt": "Stickers",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "restaurant",
+      "frame": "cadre1",
+      "alt": "Style carrousel",
+      "zoom": 0.77,
+      "position": "center",
+      "positionClass": "left-[60%] z-20",
+      "shadow": "drop-shadow-[0_10px_25px_rgba(59,130,246,0.4)]"
+    },
+    {
+      "photo": "noel",
+      "frame": "cadre1",
+      "alt": "La magie du nöel",
       "zoom": 0.77,
       "position": "center",
       "positionClass": "left-[60%] z-20",

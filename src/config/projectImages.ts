@@ -13,7 +13,8 @@ import sandratra from '../assets/photo_frame/sandratra.webp'
 import p11b from '../assets/photo_frame/p11b.webp'
 import eclairage from '../assets/photo_frame/eclairage.webp';
 import newyears from '../assets/photo_frame/New_chapter2027.webp';
-
+import noel from "../assets/photo_frame/la_magie_de_noel.webp";
+import restaurant from "../assets/photo_frame/Restaurant.webp";
 
 import affiche from '../assets/photo_frame/com/Affiche.webp'
 import bache from '../assets/photo_frame/com/bache.webp'
@@ -51,6 +52,7 @@ export const ProjectImages = {
 pokedex,bookReading,marketplace,portfolio,tsena,administratif,scholar_ai,stickers,
 // grapgic
 glass_woman,hair,sandratra,p11b,affiche,bache,rollup1,rollup2,flyers1,flyers2,ilo,rollup3,eclairage,newyears,
+restaurant,noel,
 cadre1,cadre2,cadre3,cadre4,
 // dev
 irooa,scholarai,vacc,me_folio,
