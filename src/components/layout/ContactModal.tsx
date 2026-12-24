@@ -12,13 +12,12 @@ import emailjs from '@emailjs/browser';
 
 import { TbXboxX } from 'react-icons/tb';
 import { BiCheck } from 'react-icons/bi';
-import { BsInstagram, BsYoutube } from 'react-icons/bs';
+// import { BsInstagram, BsYoutube } from 'react-icons/bs';
 import { RiMvAiLine } from 'react-icons/ri';
 import { LiaLinkedin } from 'react-icons/lia';
-import { GiThunderBlade } from 'react-icons/gi';
-
 import { useTranslation } from '../../i18n';
 import { useHistoryBack } from '../../config/useHistoryBack';
+import { IoLogoGithub } from 'react-icons/io';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -38,11 +37,11 @@ const SERVICE_KEYS = [
 // Remplace ces liens par tes vrais profils. Le lien e-mail n'apparaît que si
 // VITE_CONTACT_EMAIL est défini dans ton .env.
 const SOCIALS = [
-  { icon: BsInstagram, url: 'https://instagram.com/', label: 'Instagram' },
+  // { icon: BsInstagram, url: 'https://instagram.com/', label: 'Instagram' },
   { icon: RiMvAiLine, url: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : '', label: 'Email' },
-  { icon: LiaLinkedin, url: 'https://linkedin.com/', label: 'LinkedIn' },
-  { icon: GiThunderBlade, url: 'https://github.com/Sis-touche', label: 'GitHub' },
-  { icon: BsYoutube, url: 'https://youtube.com/', label: 'YouTube' },
+  { icon: LiaLinkedin, url: 'https://www.linkedin.com/in/avotraina-fanantenana-rakotoarimanga-b54121411/', label: 'LinkedIn' },
+  { icon: IoLogoGithub , url: 'https://github.com/Sis-touche', label: 'GitHub' },
+  // { icon: BsYoutube, url: 'https://youtube.com/', label: 'YouTube' },
 ].filter((social) => social.url);
 
 const INPUT_CLASS =
